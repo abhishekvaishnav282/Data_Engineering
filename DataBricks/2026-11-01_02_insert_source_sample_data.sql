@@ -1,5 +1,5 @@
 -- Complete synthetic source fixture: 8 tables, 3,242 rows.
--- Run AFTER 01_create_source_tables.sql. Existing non-empty targets cause a safe failure.
+-- Run AFTER 2026-11-01_01_create_source_tables.sql. Existing non-empty targets cause a safe failure.
 SET XACT_ABORT ON;
 BEGIN TRY
 BEGIN TRANSACTION;
