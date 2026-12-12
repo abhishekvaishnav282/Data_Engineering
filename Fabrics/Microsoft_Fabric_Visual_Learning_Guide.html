@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microsoft Fabric – Visual Learning Guide</title>
+<style>
+:root{--navy:#17365d;--blue:#2563eb;--teal:#0f766e;--purple:#6d28d9;--ink:#1f2937;--muted:#64748b;--line:#dbe4ee;--bg:#f4f7fb;--pblue:#eaf2ff;--pteal:#e7f7f3;--ppurple:#f2edff;--amber:#fff5df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#122b4a,#1d4f91 65%,#0f766e);color:#fff;padding:44px 7vw}
+header small{text-transform:uppercase;letter-spacing:.14em;font-weight:700}h1{font-size:clamp(34px,5vw,52px);line-height:1.1;margin:10px 0}header p{max-width:850px;color:#e3edfb;font-size:18px}
+main{max-width:1120px;margin:auto;padding:25px 20px 60px}nav,section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 5px 18px #1e3a5f08}
+nav strong{display:block;color:var(--navy);margin-bottom:8px}.links{display:flex;flex-wrap:wrap;gap:8px 16px}a{color:#1d4ed8;text-decoration:none}a:hover{text-decoration:underline}
+h2{color:var(--navy);font-size:27px;line-height:1.2;margin:0 0 12px}h3{color:var(--navy);margin:24px 0 8px}h4{color:var(--navy);margin:0 0 6px}p{margin:8px 0 12px}.lead{font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px}.blue{background:var(--pblue)}.teal{background:var(--pteal)}.purple{background:var(--ppurple)}.amber{background:var(--amber)}
+.card p{font-size:14px;margin:5px 0}.callout{background:var(--pblue);border-left:4px solid var(--blue);padding:12px 15px;border-radius:8px;margin:14px 0}.callout.teal{background:var(--pteal);border-color:var(--teal)}.callout.amber{background:var(--amber);border-color:#d97706}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:14px}th{background:#edf3fa;color:var(--navy);text-align:left}td,th{border:1px solid var(--line);padding:9px 10px;vertical-align:top}
+.diagram{display:flex;flex-direction:column;gap:7px;margin:15px 0}.node{border:1px solid #cbd8e7;border-radius:10px;padding:12px;text-align:center;background:#f8fbff}.node strong{display:block;color:var(--navy)}.node span{font-size:13px;color:var(--muted)}.node.teal{background:var(--pteal)}.node.purple{background:var(--ppurple)}.node.dark{background:var(--navy);color:white}.node.dark strong,.node.dark span{color:white}.arrow{text-align:center;color:#64748b;font-size:21px;line-height:1}.branch{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;font-size:13px}code{background:#f1f5f9;padding:2px 5px;border-radius:4px}.tag{font-size:11px;font-weight:700;background:#d9f5e9;color:#08664c;padding:3px 8px;border-radius:99px}
+.small{font-size:13px;color:var(--muted)}.kpi{font-size:27px;font-weight:800;color:var(--teal)}ul,ol{padding-left:22px}li{margin:5px 0}
+@media(max-width:700px){.grid,.three,.branch{grid-template-columns:1fr}section,nav{padding:18px}}
+@media print{body{background:white}header{print-color-adjust:exact;-webkit-print-color-adjust:exact}section,nav{box-shadow:none;break-inside:avoid}}
+</style></head>
+<body>
+<header><small>Azure Data Engineering • Learning Series</small><h1>Microsoft Fabric</h1>
+<p>A visual learning guide to Fabric architecture, Data Factory, OneLake, Lakehouse, Mirroring, notebooks, real-time analytics, orchestration and Power BI.</p>
+<p><span class="tag">Class 01 – Foundations</span> &nbsp; <span class="tag">Practical retail examples</span> &nbsp; <span class="tag">Beginner-friendly</span></p></header>
+<main>
+<nav><strong>Contents</strong><div class="links">
+<a href="#architecture">1. Architecture</a><a href="#adf">2. Fabric vs ADF</a><a href="#items">3. Workspace items</a><a href="#mapping">4. Azure vs Fabric mapping</a><a href="#mirroring">5. Mirroring example</a><a href="#airflow">6. Airflow vs dbt</a><a href="#powerbi">7. Power BI & semantic models</a><a href="#retail">8. Retail architecture</a><a href="#recap">9. Revision</a></div></nav>
+
+<section id="architecture"><h2>1. What is Microsoft Fabric architecture?</h2>
+<p class="lead"><b>Microsoft Fabric is an end-to-end analytics SaaS platform.</b> It brings data ingestion, engineering, warehousing, real-time analytics, data science and business intelligence into one integrated environment.</p>
+<div class="callout"><b>Remember:</b> OneLake is the shared logical data lake foundation. Fabric workloads use it to work with data across the platform.</div>
+<h3>Architecture at a glance</h3>
+<div class="diagram"><div class="node dark"><strong>MICROSOFT FABRIC</strong><span>Unified analytics SaaS platform</span></div>
+<div class="grid three"><div class="node"><strong>Data Factory</strong><span>Ingest & orchestrate</span></div><div class="node"><strong>Data Engineering</strong><span>Spark & notebooks</span></div><div class="node"><strong>Data Warehouse</strong><span>SQL analytics</span></div><div class="node"><strong>Data Science</strong><span>ML experiments</span></div><div class="node"><strong>Real-Time Intelligence</strong><span>Events & streaming</span></div><div class="node"><strong>Power BI</strong><span>Reports & insights</span></div></div>
+<div class="arrow">↓</div><div class="node teal"><strong>ONELAKE</strong><span>Shared logical data lake foundation • files and analytical data</span></div><div class="arrow">↓</div><div class="node purple"><strong>Shared platform capabilities</strong><span>Workspaces • capacity • security • governance • monitoring</span></div></div>
+<h3>Important building blocks</h3><div class="grid">
+<div class="card blue"><h4>Tenant</h4><p>The organization's Fabric environment.</p></div><div class="card blue"><h4>Capacity</h4><p>Compute resources that power Fabric workloads.</p></div><div class="card blue"><h4>Workspace</h4><p>A collaborative container for Fabric items.</p></div><div class="card blue"><h4>Item</h4><p>An individual resource such as a Lakehouse, Notebook or Pipeline.</p></div><div class="card teal"><h4>OneLake</h4><p>The shared logical data lake for Fabric.</p></div><div class="card teal"><h4>Workload</h4><p>A group of capabilities for a task such as engineering or reporting.</p></div></div>
+<h3>Typical data flow</h3><div class="diagram"><div class="node"><strong>Source systems</strong><span>POS • payment gateway • SQL database • files</span></div><div class="arrow">↓</div><div class="node"><strong>Ingestion</strong><span>Data Pipeline • Mirroring • Eventstream</span></div><div class="arrow">↓</div><div class="node teal"><strong>OneLake</strong><span>Lakehouse • Warehouse • Eventhouse</span></div><div class="arrow">↓</div><div class="node"><strong>Transform</strong><span>Notebook • Dataflow Gen2 • SQL • dbt</span></div><div class="arrow">↓</div><div class="node purple"><strong>Consume</strong><span>Semantic Model • Power BI • Data Agent</span></div></div></section>
+
+<section id="adf"><h2>2. Microsoft Fabric vs Azure Data Factory</h2>
+<p><b>Azure Data Factory (ADF)</b> is a cloud data integration and orchestration service. <b>Microsoft Fabric</b> is a broader analytics platform that includes Data Factory capabilities plus storage, engineering, warehouse, real-time analytics, data science and Power BI experiences.</p>
+<table><tr><th>Area</th><th>Azure Data Factory</th><th>Microsoft Fabric</th></tr>
+<tr><td>Main purpose</td><td>Data integration & orchestration</td><td>End-to-end analytics platform</td></tr><tr><td>Ingestion</td><td>Copy Activity, pipelines</td><td>Pipelines, Copy Jobs, Dataflows Gen2, Mirroring</td></tr>
+<tr><td>Storage</td><td>Often external storage such as ADLS Gen2</td><td>OneLake</td></tr><tr><td>Transformation</td><td>Mapping Data Flows or external compute</td><td>Dataflow Gen2, Spark notebooks, SQL</td></tr>
+<tr><td>Warehouse</td><td>Can integrate with Synapse and SQL services</td><td>Fabric Warehouse</td></tr><tr><td>Reporting</td><td>Integrates with Power BI</td><td>Integrated Power BI experience</td></tr></table>
+<div class="grid"><div class="card blue"><h4>Traditional Azure pattern</h4><p>ADF → ADLS Gen2 → Databricks → Synapse / Power BI</p></div><div class="card teal"><h4>Fabric pattern</h4><p>Fabric Data Factory → OneLake / Lakehouse → Notebook → Semantic Model → Power BI</p></div></div>
+<div class="callout amber"><b>Important:</b> Fabric Data Factory is the closest comparison to ADF, but it is not simply a renamed version. ADF can still be appropriate for existing integrations and architectures.</div></section>
+
+<section id="items"><h2>3. Common Fabric workspace items</h2><p>The workspace's <b>New Item</b> menu groups items by the work you want to perform. Names and availability can vary as Fabric evolves and by tenant or capacity settings.</p>
+<h3>Get Data</h3><div class="card blue"><h4>Data Pipeline <span class="tag">COMMON</span></h4><p>Orchestrates and automates data movement and processing. It controls task order, dependencies, scheduling, retries and failure paths.</p><p><b>Retail example:</b> Copy sales → load Lakehouse → run Notebook → validate data → refresh semantic model.</p><p class="small">ADF connection: conceptually similar to an ADF pipeline.</p></div>
+<div class="card blue" style="margin-top:10px"><h4>Dataflow Gen2 <span class="tag">COMMON</span></h4><p>A low-code data preparation and transformation experience based on Power Query. Useful for shaping data through visual steps.</p><p><b>Example:</b> Trim customer names, standardize city names, remove duplicates, filter invalid rows and load the cleaned output.</p><p class="small">Choose it for visual/low-code transformations. Choose a Notebook for code-heavy or complex Spark transformations.</p></div>
+<h3>Store Data</h3><div class="grid"><div class="card teal"><h4>Mirrored Database <span class="tag">COMMON</span></h4><p>Replicates supported source database changes into Fabric/OneLake for analytics, reducing the need to build a separate scheduled copy process for every supported table.</p><p><b>Example:</b> Mirror Azure SQL tables such as Customers, Orders and Payments.</p></div>
+<div class="card teal"><h4>Lakehouse <span class="tag">COMMON</span></h4><p>Combines data-lake flexibility with analytical table capabilities. Supports files, Delta tables, Spark processing and a SQL analytics endpoint.</p><p><b>Example:</b> Bronze raw files, Silver cleaned tables and Gold fact/dimension tables.</p></div>
+<div class="card teal"><h4>Eventhouse</h4><p>Designed for high-volume event, log and time-series analytics, using the Kusto engine and KQL.</p><p><b>Example:</b> Analyse website clickstream, application logs or IoT events.</p></div></div>
+<h3>Prepare Data</h3><div class="card blue"><h4>Notebook <span class="tag">COMMON</span></h4><p>Interactive code environment supporting Python, PySpark, Spark SQL and Scala. Useful for data engineering, exploration and advanced transformations.</p>
+<pre>from pyspark.sql import functions as F
+
+sales = spark.read.table("Bronze.sales")
+
+clean_sales = (
+    sales
+    .dropDuplicates(["transaction_id"])
+    .filter(F.col("amount").isNotNull())
+)
+
+clean_sales.write.format("delta") \
+    .mode("overwrite") \
+    .saveAsTable("Silver.sales")</pre><p class="small">Illustrative example. Production pipelines should use suitable incremental and safe-write patterns.</p></div>
+<h3>Analyze and Train Data</h3><div class="grid"><div class="card purple"><h4>ML Model</h4><p>A trained machine-learning model used to generate predictions or classifications.</p><p><b>Retail example:</b> Forecast next month's sales using historical sales, seasonality and promotions.</p></div><div class="card purple"><h4>Data Agent</h4><p>Allows users to ask natural-language questions about configured and authorized data sources.</p><p><b>Example:</b> “Which store had the highest revenue last month?”</p></div></div>
+<div class="callout"><b>Do not confuse:</b> An ML Model learns patterns to predict. A Data Agent helps users explore and ask questions about data conversationally.</div>
+<h3>Visualize Data</h3><div class="card purple"><h4>Semantic Model <span class="tag">ESSENTIAL FOR BI</span></h4><p>A business-friendly model that defines tables, relationships, measures, hierarchies and security for analysis in Power BI.</p><pre>Total Sales = SUM(fact_sales[amount])
+
+Total Orders =
+    DISTINCTCOUNT(fact_sales[order_id])
+
+Average Order Value =
+    DIVIDE([Total Sales], [Total Orders])</pre><p class="small">These are DAX measures that define reusable business calculations.</p></div>
+<h3>Develop Data</h3><div class="grid"><div class="card amber"><h4>Fabric App</h4><p>An application-oriented experience for building and hosting data-driven applications connected to Fabric capabilities.</p></div><div class="card amber"><h4>Org App</h4><p>An organizational app experience for packaging and distributing content for internal consumption.</p></div></div>
+<div class="callout amber"><b>Terminology note:</b> Fabric app experiences and availability evolve. Do not confuse an Org App with a traditional Power BI workspace app; check the current item description in your tenant for exact capabilities.</div></section>
+
+<section id="mapping"><h2>4. Azure vs Fabric service comparison</h2><p>The class image compares services that perform similar functions. Treat this as a <b>functional mapping</b>, not a claim that each Fabric item is an exact replacement.</p>
+<table><tr><th>Task</th><th>Azure name in class image</th><th>Fabric name in class image</th><th>What it does</th></tr>
+<tr><td>Data ingestion</td><td>Azure Data Factory</td><td>Fabric Data Factory</td><td>Move and orchestrate data</td></tr><tr><td>Storage</td><td>ADLS Gen2</td><td>OneLake</td><td>Shared data storage foundation</td></tr><tr><td>Transformations</td><td>Databricks</td><td>Fabric Spark Notebook</td><td>Spark-based data processing</td></tr><tr><td>Data warehouse</td><td>Azure Synapse</td><td>Fabric Warehouse</td><td>SQL analytical warehousing</td></tr><tr><td>Machine learning</td><td>Azure ML</td><td>Fabric Data Science</td><td>ML experimentation and modelling</td></tr><tr><td>Live streaming</td><td>Event Hubs / Stream Analytics</td><td>Fabric Eventstream</td><td>Ingest and process events</td></tr><tr><td>Data exploration</td><td>Azure Data Explorer</td><td>Fabric Eventhouse</td><td>Explore event and time-series data</td></tr><tr><td>Monitoring</td><td>Azure Monitor</td><td>Fabric Monitoring Hub</td><td>Monitor jobs and item executions</td></tr><tr><td>Governance</td><td>Microsoft Purview</td><td>Integrated governance capabilities</td><td>Discovery, governance and protection</td></tr></table>
+<div class="callout amber"><b>Nuance:</b> Synapse is a broader analytics service; Fabric Warehouse is a specific warehouse experience. Azure Data Explorer and Eventhouse are related through the Kusto engine but are not merely renamed products. Monitoring Hub is not a complete equivalent of Azure Monitor. Fabric governance integrates with Purview but does not mean every Purview capability is replaced.</div></section>
+
+<section id="mirroring"><h2>5. Practical example: Mirrored Database</h2><p>Scenario: A retailer has an operational Azure SQL Database called <code>RetailOLTP</code>. The application uses it for live orders, customers and payments. The analytics team wants a near-real-time analytical copy in Fabric.</p>
+<h3>Architecture</h3><div class="diagram"><div class="node"><strong>Azure SQL Database – RetailOLTP</strong><span>Customers • Products • Orders • Payments</span></div><div class="arrow">↓ <span class="small">Supported database mirroring / change replication</span></div><div class="node teal"><strong>Fabric Mirrored Database</strong><span>Replicated analytical representation</span></div><div class="arrow">↓</div><div class="node teal"><strong>OneLake</strong><span>Replicated data represented in Delta format</span></div><div class="arrow">↓</div><div class="branch"><div class="node"><strong>SQL analytics endpoint</strong><span>Read/query with SQL</span></div><div class="node"><strong>Spark Notebook</strong><span>Transform and analyse</span></div></div><div class="arrow">↓</div><div class="node purple"><strong>Power BI</strong><span>Reports and business insights</span></div></div>
+<h3>Example source change</h3><div class="grid"><div class="card"><h4>Before</h4><table><tr><th>order_id</th><th>amount</th><th>status</th></tr><tr><td>1001</td><td>₹5,000</td><td>Pending</td></tr></table></div><div class="card teal"><h4>After source update</h4><table><tr><th>order_id</th><th>amount</th><th>status</th></tr><tr><td>1001</td><td>₹5,000</td><td>Completed</td></tr></table></div></div>
+<p>The supported source change is replicated into Fabric. Analysts can query the mirrored data without manually building a scheduled extraction pipeline for every mirrored table.</p><h3>Example query</h3><pre>SELECT
+    status,
+    COUNT(*) AS total_orders,
+    SUM(amount) AS total_sales
+FROM Orders
+GROUP BY status;</pre>
+<div class="callout amber"><b>Limitations:</b> Mirroring is not a replacement for every ETL process. Supported sources, table eligibility, permissions and networking must be checked. Replication is near-real-time, not necessarily instantaneous. The mirrored SQL analytics endpoint is read-only for mirrored data.</div>
+<div class="callout teal"><b>Memory hook:</b> Mirroring = continuously bring supported operational database changes into Fabric for analytics. It does not replace the operational source database.</div></section>
+
+<section id="airflow"><h2>6. Apache Airflow Job vs dbt Job</h2><div class="grid"><div class="card blue"><h4>Apache Airflow = Orchestration</h4><p>Coordinates tasks, dependencies, schedules, retries and workflow execution using DAGs (Directed Acyclic Graphs). Often uses Python to define workflows.</p><p><b>Example:</b> Ingest data → run Notebook → execute dbt → validate → notify.</p></div><div class="card teal"><h4>dbt = SQL transformation & modelling</h4><p>Organizes SQL transformations into reusable models, manages model dependencies and supports testing, documentation and lineage.</p><p><b>Example:</b> Build staging, customer, product and daily sales models.</p></div></div>
+<table><tr><th>Feature</th><th>Apache Airflow</th><th>dbt</th></tr><tr><td>Main purpose</td><td>Workflow orchestration</td><td>Data transformation and modelling</td></tr><tr><td>Primary language</td><td>Python</td><td>SQL (with Jinja templating)</td></tr><tr><td>Execution unit</td><td>Tasks in DAGs</td><td>Models and dependencies</td></tr><tr><td>Typical role</td><td>Coordinates multiple tools and systems</td><td>Builds transformed analytical datasets</td></tr><tr><td>Testing</td><td>Workflow/task checks</td><td>Data/model tests</td></tr></table>
+<h3>Using both together</h3><div class="diagram"><div class="node"><strong>Airflow DAG</strong><span>Controls the overall workflow</span></div><div class="arrow">↓</div><div class="node"><strong>Ingest source data</strong><span>ADF / Fabric pipeline / other task</span></div><div class="arrow">↓</div><div class="node teal"><strong>Run dbt models</strong><span>Build SQL transformations</span></div><div class="arrow">↓</div><div class="node"><strong>Validate & publish</strong><span>Quality checks and downstream tasks</span></div></div>
+<div class="callout">Fabric offers Apache Airflow Jobs and dbt Jobs as workspace experiences. Availability and configuration depend on the Fabric experience and current product support.</div></section>
+
+<section id="powerbi"><h2>7. Power BI and Semantic Models</h2><h3>What is Power BI?</h3><p>Power BI is Microsoft's business intelligence and data visualization platform. It helps users explore data through reports, charts, tables, KPIs, filters and interactive analysis.</p>
+<div class="card purple"><h4>Retail report examples</h4><div class="grid three"><div><div class="kpi">₹25L</div><div class="small">Illustrative total sales</div></div><div><div class="kpi">1,250</div><div class="small">Illustrative orders</div></div><div><div class="kpi">50</div><div class="small">Illustrative stores</div></div></div><p class="small">Illustrative KPI values only; not project results.</p></div>
+<h3>What is a Semantic Model?</h3><p>A Semantic Model is the business-friendly analytical layer that defines tables, relationships, measures, hierarchies and security. It helps different reports use consistent business definitions.</p>
+<h3>Example star schema</h3><div class="diagram"><div class="branch"><div class="node"><strong>dim_customer</strong><span>customer_id • customer_name • city</span></div><div class="node"><strong>dim_product</strong><span>product_id • product_name</span></div></div><div class="arrow">↓ one-to-many relationships</div><div class="node teal"><strong>fact_sales</strong><span>order_id • customer_id • product_id • amount</span></div></div>
+<h3>Example DAX measures</h3><pre>Total Sales =
+    SUM(fact_sales[amount])
+
+Total Orders =
+    DISTINCTCOUNT(fact_sales[order_id])
+
+Average Order Value =
+    DIVIDE([Total Sales], [Total Orders])</pre>
+<h3>How they work together</h3><div class="diagram"><div class="node"><strong>Lakehouse / Warehouse</strong><span>Gold fact and dimension tables</span></div><div class="arrow">↓</div><div class="node teal"><strong>Semantic Model</strong><span>Relationships • measures • hierarchies • security</span></div><div class="arrow">↓</div><div class="node purple"><strong>Power BI Report</strong><span>Revenue • customers • products • store performance</span></div></div>
+<h3>What is Direct Lake?</h3><table><tr><th>Mode</th><th>How it works</th></tr><tr><td>Import</td><td>Loads a copy of data into the semantic model's storage.</td></tr><tr><td>DirectQuery</td><td>Queries the underlying data source when visuals need data.</td></tr><tr><td>Direct Lake</td><td>Uses Delta tables in OneLake for analytical access without the traditional full Import process.</td></tr></table>
+<div class="callout amber">Direct Lake is not the same as sending a fresh query to the source for every visual. The semantic model manages loading data into memory as needed. Supported sources, features and fallback behaviour depend on the model and capacity configuration.</div></section>
+
+<section id="retail"><h2>8. Put it together: Edukron retail learning example</h2><p>This is a conceptual Fabric design inspired by your Retail Payment Analytics Lakehouse learning project. It is not a claim that this Fabric implementation has already been deployed.</p>
+<div class="diagram"><div class="node"><strong>Retail source systems</strong><span>POS • Payment gateway • SQL database • CSV / JSON / Parquet</span></div><div class="arrow">↓</div><div class="branch"><div class="node"><strong>Data Pipeline</strong><span>Batch ingestion & orchestration</span></div><div class="node"><strong>Mirroring</strong><span>Supported database replication</span></div></div><div class="arrow">↓</div><div class="node teal"><strong>OneLake</strong><span>Lakehouse • Warehouse • Eventhouse</span></div><div class="arrow">↓</div><div class="branch"><div class="node"><strong>Notebook</strong><span>PySpark transformations</span></div><div class="node"><strong>Dataflow Gen2</strong><span>Power Query transformations</span></div></div><div class="arrow">↓</div><div class="node teal"><strong>Gold analytical tables</strong><span>fact_sales • dim_customer • dim_product • sales_daily</span></div><div class="arrow">↓</div><div class="node purple"><strong>Semantic Model + Power BI</strong><span>Business measures, reports and insights</span></div></div>
+<div class="callout teal"><b>Design choice:</b> Use batch pipelines for scheduled ingestion, mirroring for supported operational databases, notebooks for complex Spark transformations, Dataflow Gen2 for low-code shaping, and semantic models for reusable business definitions.</div></section>
+
+<section id="recap"><h2>9. Quick revision sheet</h2><table><tr><th>Concept</th><th>Remember it as</th></tr>
+<tr><td>Fabric architecture</td><td>Integrated analytics platform built around OneLake</td></tr><tr><td>ADF vs Fabric</td><td>Integration/orchestration service vs broader analytics platform</td></tr><tr><td>Data Pipeline</td><td>Orchestrates tasks</td></tr><tr><td>Dataflow Gen2</td><td>Low-code Power Query transformation</td></tr><tr><td>Mirroring</td><td>Replicates supported database changes</td></tr><tr><td>Lakehouse</td><td>Files + Delta tables + Spark + SQL analytics endpoint</td></tr><tr><td>Eventhouse</td><td>Real-time event and time-series analytics</td></tr><tr><td>Notebook</td><td>Code-based processing and exploration</td></tr><tr><td>ML Model</td><td>Predicts or classifies using learned patterns</td></tr><tr><td>Data Agent</td><td>Natural-language exploration of configured data</td></tr><tr><td>Semantic Model</td><td>Relationships + measures + business logic</td></tr><tr><td>Power BI</td><td>Reports and visual analytics</td></tr><tr><td>Airflow</td><td>Orchestration</td></tr><tr><td>dbt</td><td>SQL transformation and modelling</td></tr></table>
+<h3>Five questions to check your understanding</h3><ol><li>What role does OneLake play in Microsoft Fabric?</li><li>When would you choose a Lakehouse instead of an Eventhouse?</li><li>How is Mirroring different from a scheduled Copy Activity?</li><li>What is the difference between a Notebook and Dataflow Gen2?</li><li>Why do we need a Semantic Model between Gold tables and Power BI reports?</li></ol></section>
+
+<section><h2>Further reading – Microsoft Learn</h2><ul>
+<li><a href="https://learn.microsoft.com/fabric/fundamentals/microsoft-fabric-overview" target="_blank" rel="noopener">Microsoft Fabric overview</a></li>
+<li><a href="https://learn.microsoft.com/fabric/onelake/onelake-overview" target="_blank" rel="noopener">OneLake overview</a></li>
+<li><a href="https://learn.microsoft.com/fabric/data-factory/" target="_blank" rel="noopener">Fabric Data Factory</a></li>
+<li><a href="https://learn.microsoft.com/fabric/database/mirrored-database/overview" target="_blank" rel="noopener">Mirrored databases</a></li>
+<li><a href="https://learn.microsoft.com/fabric/data-engineering/lakehouse-overview" target="_blank" rel="noopener">Lakehouse overview</a></li>
+<li><a href="https://learn.microsoft.com/fabric/real-time-intelligence/eventhouse" target="_blank" rel="noopener">Eventhouse overview</a></li>
+<li><a href="https://learn.microsoft.com/power-bi/connect-data/direct-lake-overview" target="_blank" rel="noopener">Direct Lake overview</a></li></ul>
+<p class="small">This guide consolidates the first set of class questions and the comparison image shared in this conversation. Product capabilities and item availability can change; use current Microsoft Learn documentation and your Fabric tenant for version-specific details.</p></section>
+<footer class="small" style="text-align:center;padding:18px">Microsoft Fabric • Visual Learning Guide • Prepared for personal study</footer>
+</main></body></html>
